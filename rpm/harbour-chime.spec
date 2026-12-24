@@ -1,6 +1,6 @@
 Name:       harbour-chime
-Summary:    Clock-aligned periodic chime for Commodore Callback 8020
-Version:    0.1.0
+Summary:    Hourly Chime App for Sailfish OS
+Version:    1
 Release:    1
 License:    MIT
 URL:        https://github.com/callrack/harbour-chime

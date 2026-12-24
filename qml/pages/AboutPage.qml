@@ -66,10 +66,22 @@ Page {
 
         Label {
             width: parent.width
-            text: qsTr("Clock-aligned periodic chime for Sailfish OS")
+            text: qsTr("Hourly Chime App for Sailfish OS")
             font.pixelSize: Theme.fontSizeSmall
             color: Theme.secondaryColor
             horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.Wrap
+        }
+
+        SectionHeader {
+            text: qsTr("Notes")
+        }
+
+        Label {
+            width: parent.width
+            text: qsTr("This app may contain code written and modified by AI, such as Google Gemini and Anti-Gravity. Use this software at your own discretion and your own risk when modifying your device, such as the Commodore Callback. Enabling developer mode may interfere with the ability to use your device and warranty.")
+            font.pixelSize: Theme.fontSizeExtraSmall
+            color: Theme.secondaryColor
             wrapMode: Text.Wrap
         }
     }

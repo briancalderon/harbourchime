@@ -7,7 +7,7 @@ import "cover"
 ApplicationWindow {
     id: appWindow
 
-    readonly property string appVersion: "0.1.0"
+    readonly property string appVersion: "1"
     property string liveNextChimeText: chimeSettings.computeNextChimeText()
 
     // Respect system theme and Ambience wallpaper (no opaque custom background)
