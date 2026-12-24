@@ -5,6 +5,7 @@ Icon=harbour-chime
 Exec=harbour-chime
 Name=Chime
 Comment=Clock-aligned periodic chime for Commodore Callback 8020
+X-CallRack-Version=1
 
 [X-Sailjail]
 OrganizationName=harbour-chime
