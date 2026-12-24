@@ -1,0 +1,7 @@
+[Unit]
+Description=Harbour Chime periodic alert trigger
+After=pulseaudio.service lipstick.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/harbour-chime --trigger

@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+X-Nemo-Application-Type=silica-qt5
+Icon=harbour-chime
+Exec=harbour-chime
+Name=Chime
+Comment=Clock-aligned periodic chime for Commodore Callback 8020
+
+[X-Sailjail]
+OrganizationName=harbour-chime
+ApplicationName=harbour-chime
+# Disabled so harbour-chime can manage ~/.config/systemd/user/harbour-chime.timer
+# via systemctl --user, play custom user audio files, and access ngfd/Nemo.Notifications
+# reliably on Sailfish OS 5.3 / Commodore Callback 8020.
+Sandboxing=Disabled

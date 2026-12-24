@@ -1,0 +1,11 @@
+[Unit]
+Description=Harbour Chime clock-aligned interval timer (default 60 min)
+
+[Timer]
+OnCalendar=*:00:00
+AccuracySec=1s
+Persistent=false
+Unit=harbour-chime.service
+
+[Install]
+WantedBy=timers.target

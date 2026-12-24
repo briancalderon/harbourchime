@@ -1,0 +1,9 @@
+build-*
+*.o
+*.pro.user
+*.pro.user.*
+.qtc_clangd/
+RPMS/
+Makefile
+moc_*.cpp
+harbour-chime
