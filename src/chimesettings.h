@@ -17,6 +17,8 @@ class ChimeSettings : public QObject
     Q_PROPERTY(QString bundledSoundPath READ bundledCuckooPath CONSTANT)
     Q_PROPERTY(QString resolvedSoundPath READ resolvedSoundPath NOTIFY soundChanged)
     Q_PROPERTY(QString soundDisplayName READ soundDisplayName NOTIFY soundChanged)
+    Q_PROPERTY(bool syncWithRingerVolume READ syncWithRingerVolume WRITE setSyncWithRingerVolume NOTIFY syncWithRingerVolumeChanged)
+    Q_PROPERTY(bool obeyDoNotDisturb READ obeyDoNotDisturb WRITE setObeyDoNotDisturb NOTIFY obeyDoNotDisturbChanged)
     Q_PROPERTY(bool bannerEnabled READ bannerEnabled WRITE setBannerEnabled NOTIFY bannerEnabledChanged)
     Q_PROPERTY(int vibrationPattern READ vibrationPattern WRITE setVibrationPattern NOTIFY vibrationPatternChanged)
     Q_PROPERTY(bool vibrationEnabled READ vibrationEnabled NOTIFY vibrationPatternChanged)
@@ -63,6 +65,12 @@ public:
     QString resolvedSoundPath() const;
     QString soundDisplayName() const;
 
+    bool syncWithRingerVolume() const;
+    void setSyncWithRingerVolume(bool sync);
+
+    bool obeyDoNotDisturb() const;
+    void setObeyDoNotDisturb(bool obey);
+
     bool bannerEnabled() const;
     void setBannerEnabled(bool enabled);
 
@@ -92,6 +100,8 @@ signals:
     void enabledChanged();
     void intervalMinutesChanged();
     void soundChanged();
+    void syncWithRingerVolumeChanged();
+    void obeyDoNotDisturbChanged();
     void bannerEnabledChanged();
     void vibrationPatternChanged();
     void vibrationStrengthChanged();
@@ -110,6 +120,8 @@ private:
     int m_intervalMinutes;
     QString m_soundMode;
     QString m_customSoundPath;
+    bool m_syncWithRingerVolume;
+    bool m_obeyDoNotDisturb;
     bool m_bannerEnabled;
     int m_vibrationPattern;
     int m_vibrationStrength;

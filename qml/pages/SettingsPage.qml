@@ -6,6 +6,7 @@ Page {
 
     property bool _initialized: false
     property Item _lastFocusedControl: null
+    property string liveRingerStatus: ""
 
     allowedOrientations: Orientation.All
 
@@ -21,7 +22,7 @@ Page {
     }
 
     function restoreFocus() {
-        var target = (_lastFocusedControl && _lastFocusedControl.enabled) ? _lastFocusedControl : repeatCombo
+        var target = (_lastFocusedControl && _lastFocusedControl.enabled && _lastFocusedControl.visible) ? _lastFocusedControl : repeatCombo
         target.forceActiveFocus()
     }
 
@@ -45,8 +46,13 @@ Page {
         }
     }
 
+    function refreshRingerStatus() {
+        liveRingerStatus = chimeEngine.ringerStatusSummary()
+    }
+
     onStatusChanged: {
         if (status === PageStatus.Active) {
+            refreshRingerStatus()
             restoreFocus()
         }
     }
@@ -55,8 +61,17 @@ Page {
         repeatCombo.currentIndex = intervalIndexForMinutes(chimeSettings.intervalMinutes)
         patternCombo.currentIndex = chimeSettings.vibrationPattern
         strengthCombo.currentIndex = chimeSettings.vibrationStrength
+        refreshRingerStatus()
         _initialized = true
         repeatCombo.forceActiveFocus()
+    }
+
+    Timer {
+        id: statusRefreshTimer
+        interval: 2000
+        repeat: true
+        running: settingsPage.status === PageStatus.Active && chimeSettings.syncWithRingerVolume
+        onTriggered: settingsPage.refreshRingerStatus()
     }
 
     SilicaFlickable {
@@ -113,6 +128,58 @@ Page {
                 }
 
                 onClicked: pageStack.push(Qt.resolvedUrl("SoundPickerPage.qml"))
+            }
+
+            TextSwitch {
+                id: syncRingerSwitch
+                width: parent.width
+                text: qsTr("Sync with ringer volume")
+                description: qsTr("Follow phone ringer volume, silent mode, and system vibration")
+                automaticCheck: false
+                checked: chimeSettings.syncWithRingerVolume
+                onActiveFocusChanged: if (activeFocus) settingsPage._lastFocusedControl = syncRingerSwitch
+
+                SoftKeys.center: SoftKeyAction {
+                    text: qsTr("Toggle")
+                    onTriggered: {
+                        chimeSettings.syncWithRingerVolume = !chimeSettings.syncWithRingerVolume
+                        settingsPage.refreshRingerStatus()
+                    }
+                }
+
+                onClicked: {
+                    chimeSettings.syncWithRingerVolume = !chimeSettings.syncWithRingerVolume
+                    settingsPage.refreshRingerStatus()
+                }
+            }
+
+            Label {
+                id: ringerStatusLabel
+                width: parent.width - Theme.horizontalPageMargin * 2
+                x: Theme.horizontalPageMargin
+                bottomPadding: Theme.paddingSmall
+                visible: chimeSettings.syncWithRingerVolume
+                text: settingsPage.liveRingerStatus
+                font.pixelSize: Theme.fontSizeExtraSmall
+                color: Theme.highlightColor
+                wrapMode: Text.Wrap
+            }
+
+            TextSwitch {
+                id: dndSwitch
+                width: parent.width
+                text: qsTr("Obey Do Not Disturb")
+                description: qsTr("Temporarily pauses all interruptions (visual, vibration, and sound)")
+                automaticCheck: false
+                checked: chimeSettings.obeyDoNotDisturb
+                onActiveFocusChanged: if (activeFocus) settingsPage._lastFocusedControl = dndSwitch
+
+                SoftKeys.center: SoftKeyAction {
+                    text: qsTr("Toggle")
+                    onTriggered: chimeSettings.obeyDoNotDisturb = !chimeSettings.obeyDoNotDisturb
+                }
+
+                onClicked: chimeSettings.obeyDoNotDisturb = !chimeSettings.obeyDoNotDisturb
             }
 
             TextSwitch {

@@ -7,7 +7,7 @@ import "cover"
 ApplicationWindow {
     id: appWindow
 
-    readonly property string appVersion: "1"
+    readonly property string appVersion: "2"
     property string liveNextChimeText: chimeSettings.computeNextChimeText()
 
     // Respect system theme and Ambience wallpaper (no opaque custom background)
@@ -86,6 +86,9 @@ ApplicationWindow {
     }
 
     function triggerTestChime() {
+        if (chimeEngine.shouldSkipForDnd()) {
+            return
+        }
         var soundPath = chimeSettings.resolvedSoundPath
         if (soundPath.length > 0) {
             chimeEngine.playSound(soundPath)
@@ -93,7 +96,9 @@ ApplicationWindow {
         if (chimeSettings.bannerEnabled) {
             triggerTransientBanner(true)
         }
-        if (chimeSettings.vibrationEnabled) {
+        var shouldVibrate = chimeSettings.vibrationEnabled
+                && (!chimeSettings.syncWithRingerVolume || chimeEngine.shouldVibrateForSystem())
+        if (shouldVibrate) {
             triggerVibration()
         }
     }

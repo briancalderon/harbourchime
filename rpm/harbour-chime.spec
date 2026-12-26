@@ -1,6 +1,6 @@
 Name:       harbour-chime
 Summary:    Hourly Chime App for Sailfish OS
-Version:    1
+Version:    2
 Release:    1
 License:    MIT
 URL:        https://github.com/callrack/harbour-chime

@@ -12,6 +12,8 @@ ChimeSettings::ChimeSettings(QObject *parent)
     , m_intervalMinutes(60)
     , m_soundMode(QStringLiteral("default"))
     , m_customSoundPath()
+    , m_syncWithRingerVolume(true)
+    , m_obeyDoNotDisturb(true)
     , m_bannerEnabled(true)
     , m_vibrationPattern(PatternDoubleShort)
     , m_vibrationStrength(StrengthMedium)
@@ -51,6 +53,8 @@ void ChimeSettings::reload()
     emit enabledChanged();
     emit intervalMinutesChanged();
     emit soundChanged();
+    emit syncWithRingerVolumeChanged();
+    emit obeyDoNotDisturbChanged();
     emit bannerEnabledChanged();
     emit vibrationPatternChanged();
     emit vibrationStrengthChanged();
@@ -65,6 +69,8 @@ void ChimeSettings::loadFromDisk()
     m_intervalMinutes = sanitizeInterval(settings.value(QStringLiteral("chime/intervalMinutes"), 60).toInt());
     m_soundMode = sanitizeSoundMode(settings.value(QStringLiteral("chime/soundMode"), QStringLiteral("default")).toString());
     m_customSoundPath = settings.value(QStringLiteral("chime/customSoundPath"), QString()).toString();
+    m_syncWithRingerVolume = settings.value(QStringLiteral("chime/syncWithRingerVolume"), true).toBool();
+    m_obeyDoNotDisturb = settings.value(QStringLiteral("chime/obeyDoNotDisturb"), true).toBool();
     m_bannerEnabled = settings.value(QStringLiteral("chime/bannerEnabled"), true).toBool();
 
     if (settings.contains(QStringLiteral("chime/vibrationPattern"))) {
@@ -217,6 +223,36 @@ QString ChimeSettings::soundDisplayName() const
         }
     }
     return tr("Default chime");
+}
+
+bool ChimeSettings::syncWithRingerVolume() const
+{
+    return m_syncWithRingerVolume;
+}
+
+void ChimeSettings::setSyncWithRingerVolume(bool sync)
+{
+    if (m_syncWithRingerVolume == sync) {
+        return;
+    }
+    m_syncWithRingerVolume = sync;
+    saveValue(QStringLiteral("chime/syncWithRingerVolume"), m_syncWithRingerVolume);
+    emit syncWithRingerVolumeChanged();
+}
+
+bool ChimeSettings::obeyDoNotDisturb() const
+{
+    return m_obeyDoNotDisturb;
+}
+
+void ChimeSettings::setObeyDoNotDisturb(bool obey)
+{
+    if (m_obeyDoNotDisturb == obey) {
+        return;
+    }
+    m_obeyDoNotDisturb = obey;
+    saveValue(QStringLiteral("chime/obeyDoNotDisturb"), m_obeyDoNotDisturb);
+    emit obeyDoNotDisturbChanged();
 }
 
 bool ChimeSettings::bannerEnabled() const

@@ -3,6 +3,7 @@
 
 #include <QObject>
 #include <QMediaPlayer>
+#include <QProcess>
 #include <QString>
 
 class ChimeSettings;
@@ -14,6 +15,17 @@ class ChimeEngine : public QObject
 public:
     explicit ChimeEngine(ChimeSettings *settings, QObject *parent = nullptr);
     ~ChimeEngine() override;
+
+    // Device profile / Do Not Disturb inspection (com.nokia.profiled + dconf)
+    Q_INVOKABLE QString currentProfile() const;
+    Q_INVOKABLE QString profileValue(const QString &profile, const QString &key) const;
+    Q_INVOKABLE int ringerVolumePercent() const;
+    Q_INVOKABLE bool isRingerMuted() const;
+    Q_INVOKABLE QString systemVibrationModeText() const;
+    Q_INVOKABLE bool shouldVibrateForSystem() const;
+    Q_INVOKABLE QString ringerStatusSummary() const;
+    Q_INVOKABLE bool isDoNotDisturbActive() const;
+    Q_INVOKABLE bool shouldSkipForDnd() const;
 
     // Play configured chime sound or a preview file path
     Q_INVOKABLE void playSound(const QString &filePath = QString());
@@ -34,13 +46,17 @@ signals:
     void headlessFinished();
 
 private:
-    void playWithPaplayFallback(const QString &filePath);
+    void playWithPaplayFallback(const QString &filePath, bool useRingerVolume);
+    bool canPlayWithPaplay(const QString &filePath) const;
+    bool playWithPaplay(const QString &filePath, bool useRingerVolume);
+    void applyAudioRole(bool useRingerVolume);
     bool fireSysfsPulse(int durationMs);
     void fireNgfdPulse(qreal intensity, int durationMs);
     void checkHeadlessDone();
 
     ChimeSettings *m_settings;
     QMediaPlayer *m_player;
+    QProcess *m_paplayProcess;
     QString m_currentAudioPath;
 
     bool m_headlessMode;

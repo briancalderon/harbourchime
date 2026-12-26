@@ -1,6 +1,6 @@
 # Harbour Chime (`harbour-chime`)
 
-Version 1
+Version 2
 
 Hourly Chime App for Sailfish OS
 
